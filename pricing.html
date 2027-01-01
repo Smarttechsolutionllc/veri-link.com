@@ -448,7 +448,7 @@
       <h1>VeriLink usage licensing</h1>
       <p class="sub">
         Pay for active authenticated users only. Active user means a unique end user who completes a VeriLink authentication
-        at least once within a 30-day billing cycle. Dormant accounts cost nothing.
+        at least once within a monthly billing cycle. Dormant accounts cost nothing.
       </p>
 
       <div class="vl-cta-wrap">
@@ -592,7 +592,7 @@
 
             <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 7L10.5 16.5L4 10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg></span> audit logs and SIEM export hooks</li>
+            </svg></span> audit logs</li>
 
             <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 7L10.5 16.5L4 10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -615,16 +615,6 @@
       </article>
     </section>
 
-    <section style="margin-top:28px; text-align:center;">
-      <div class="meta">
-        implementation note: bill platforms (not end users). aggregate unique authenticated users per platform per cycle and
-        submit as Stripe metered usage. platform identity should be verified via API key or OAuth client credentials.
-      </div>
-      <div class="meta" style="margin-top:10px;">
-        definition: active user = unique end user who authenticates at least once per 30-day cycle.
-        suggestion: log events with <code>platform_id</code> and <code>user_id_hash</code>.
-      </div>
-    </section>
   </main>
 
   <!-- modal -->
