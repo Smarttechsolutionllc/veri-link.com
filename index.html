@@ -1197,8 +1197,15 @@ footer {
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+/* Five feature cards: three on top, two wide below */
+@media (min-width: 1025px) {
+  .features-grid { grid-template-columns: repeat(6, 1fr); }
+  .features-grid .feat-card { grid-column: span 2; }
+  .features-grid .feat-card:nth-child(n+4) { grid-column: span 3; }
+}
 @media (max-width: 1024px) {
   .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid .feat-card:nth-child(5) { grid-column: 1 / -1; }
   .pricing-grid  { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
   .sec-layout    { grid-template-columns: 1fr; gap: 52px; }
   .faq-grid      { grid-template-columns: 1fr; }
@@ -1337,26 +1344,24 @@ footer {
     <div class="ticker-track" id="tttrack">
       <!-- Set A -->
       <div class="tick"><span class="tick-star">✦</span>Passwordless Magic Links — No Passwords Ever</div>
-      <div class="tick"><span class="tick-star">✦</span>10,000 Active Users Free — Developer Tier, Always</div>
+      <div class="tick"><span class="tick-star">✦</span>10,000 Active Users Free — Developer Tier</div>
       <div class="tick"><span class="tick-star">✦</span>OpenID Connect (OIDC) Compliant Identity Provider</div>
       <div class="tick"><span class="tick-star">✦</span>Usage-Based Pricing — Pay Only for Active Users</div>
       <div class="tick"><span class="tick-star">✦</span>Device Cookie Binding &amp; IP Bucket Enforcement</div>
       <div class="tick"><span class="tick-star">✦</span>OAuth / SSO Integration Support Out of the Box</div>
       <div class="tick"><span class="tick-star">✦</span>Dormant Accounts Cost Absolutely Nothing</div>
-      <div class="tick"><span class="tick-star">✦</span>Conditional MFA Policy Hooks — Smart Risk-Based Auth</div>
       <div class="tick"><span class="tick-star">✦</span>Stripe Metered Billing for SMB &amp; Enterprise Tiers</div>
       <div class="tick"><span class="tick-star">✦</span>Audit Logs &amp; SIEM Export Hooks — Enterprise Ready</div>
       <div class="tick"><span class="tick-star">✦</span>Advanced Device Fingerprinting Signals</div>
       <div class="tick"><span class="tick-star">✦</span>Anti-Phishing Protection Built Into Every Link</div>
       <!-- Set B (duplicate for seamless loop) -->
       <div class="tick"><span class="tick-star">✦</span>Passwordless Magic Links — No Passwords Ever</div>
-      <div class="tick"><span class="tick-star">✦</span>10,000 Active Users Free — Developer Tier, Always</div>
+      <div class="tick"><span class="tick-star">✦</span>10,000 Active Users Free — Developer Tier</div>
       <div class="tick"><span class="tick-star">✦</span>OpenID Connect (OIDC) Compliant Identity Provider</div>
       <div class="tick"><span class="tick-star">✦</span>Usage-Based Pricing — Pay Only for Active Users</div>
       <div class="tick"><span class="tick-star">✦</span>Device Cookie Binding &amp; IP Bucket Enforcement</div>
       <div class="tick"><span class="tick-star">✦</span>OAuth / SSO Integration Support Out of the Box</div>
       <div class="tick"><span class="tick-star">✦</span>Dormant Accounts Cost Absolutely Nothing</div>
-      <div class="tick"><span class="tick-star">✦</span>Conditional MFA Policy Hooks — Smart Risk-Based Auth</div>
       <div class="tick"><span class="tick-star">✦</span>Stripe Metered Billing for SMB &amp; Enterprise Tiers</div>
       <div class="tick"><span class="tick-star">✦</span>Audit Logs &amp; SIEM Export Hooks — Enterprise Ready</div>
       <div class="tick"><span class="tick-star">✦</span>Advanced Device Fingerprinting Signals</div>
@@ -1401,11 +1406,6 @@ footer {
         <div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
         <h3 class="feat-h3">Dashboard Visibility</h3>
         <p class="feat-p">Monitor active users, authentication events, and policy violations in real time through a clean, developer-friendly dashboard with full audit trails.</p>
-      </div>
-      <div class="feat-card reveal" data-d="5">
-        <div class="feat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <h3 class="feat-h3">Conditional MFA Hooks</h3>
-        <p class="feat-p">Trigger a second factor only when risk signals warrant it. Smart MFA that doesn't burden trusted users or miss high-risk authentication attempts.</p>
       </div>
     </div>
     <!-- Integration strip -->
@@ -1462,7 +1462,7 @@ footer {
         <div class="step-num">03</div>
         <div class="step-body">
           <h3>User Clicks the Link</h3>
-          <p>One click. VeriLink validates the token signature, checks device cookie signals and IP bucket rules, and verifies expiration — all within milliseconds. Suspicious signals trigger MFA or block the attempt entirely.</p>
+          <p>One click. VeriLink validates the token signature, checks device cookie signals and IP bucket rules, and verifies expiration — all within milliseconds. Suspicious signals block the attempt entirely.</p>
           <span class="step-chip">Anti-phishing · Device validation · Risk signals</span>
         </div>
       </div>
@@ -1558,7 +1558,6 @@ footer {
         <div class="pc-feats">
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Everything in Developer</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Advanced device fingerprinting signals</div>
-          <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Conditional MFA policy hooks</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>OAuth / SSO integration support</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Abuse protection and rate limits</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Standard support</div>
@@ -1688,10 +1687,6 @@ footer {
       <div class="faq-item reveal" data-d="4">
         <div class="faq-q">What platforms does VeriLink integrate with?<div class="faq-ico">+</div></div>
         <div class="faq-a"><div class="faq-a-inner">VeriLink is an OIDC-compliant provider, meaning it works with any platform or framework supporting OAuth 2.0 / OpenID Connect — Node.js, Python, Go, Ruby, Java, PHP, and most major frontend frameworks. Integration typically takes hours, not days.</div></div>
-      </div>
-      <div class="faq-item reveal" data-d="5">
-        <div class="faq-q">How does conditional MFA work?<div class="faq-ico">+</div></div>
-        <div class="faq-a"><div class="faq-a-inner">VeriLink uses risk-signal-triggered MFA — a second factor is only requested when signals warrant it (new device, unusual IP, behavioral anomalies). Trusted users on recognized devices aren't prompted repeatedly, while high-risk attempts are always challenged.</div></div>
       </div>
       <div class="faq-item reveal" data-d="6">
         <div class="faq-q">Is the Developer tier really free?<div class="faq-ico">+</div></div>
