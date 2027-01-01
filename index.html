@@ -1351,7 +1351,7 @@ footer {
       <div class="tick"><span class="tick-star">✦</span>OAuth / SSO Integration Support Out of the Box</div>
       <div class="tick"><span class="tick-star">✦</span>Dormant Accounts Cost Absolutely Nothing</div>
       <div class="tick"><span class="tick-star">✦</span>Stripe Metered Billing for SMB &amp; Enterprise Tiers</div>
-      <div class="tick"><span class="tick-star">✦</span>Audit Logs &amp; SIEM Export Hooks — Enterprise Ready</div>
+      <div class="tick"><span class="tick-star">✦</span>Audit Logs With CSV Export</div>
       <div class="tick"><span class="tick-star">✦</span>Advanced Device Fingerprinting Signals</div>
       <div class="tick"><span class="tick-star">✦</span>Anti-Phishing Protection Built Into Every Link</div>
       <!-- Set B (duplicate for seamless loop) -->
@@ -1363,7 +1363,7 @@ footer {
       <div class="tick"><span class="tick-star">✦</span>OAuth / SSO Integration Support Out of the Box</div>
       <div class="tick"><span class="tick-star">✦</span>Dormant Accounts Cost Absolutely Nothing</div>
       <div class="tick"><span class="tick-star">✦</span>Stripe Metered Billing for SMB &amp; Enterprise Tiers</div>
-      <div class="tick"><span class="tick-star">✦</span>Audit Logs &amp; SIEM Export Hooks — Enterprise Ready</div>
+      <div class="tick"><span class="tick-star">✦</span>Audit Logs With CSV Export</div>
       <div class="tick"><span class="tick-star">✦</span>Advanced Device Fingerprinting Signals</div>
       <div class="tick"><span class="tick-star">✦</span>Anti-Phishing Protection Built Into Every Link</div>
     </div>
@@ -1518,7 +1518,7 @@ footer {
     <!-- Active user definition note -->
     <div class="pricing-def reveal">
       <strong>Active user definition:</strong> A unique end user who completes a VeriLink authentication
-      at least once within a 30-day billing cycle. Dormant accounts cost <strong>$0</strong>.
+      at least once within a monthly billing cycle. Dormant accounts cost <strong>$0</strong>.
     </div>
     <!-- Pricing cards -->
     <div class="pricing-grid">
@@ -1578,7 +1578,7 @@ footer {
         <div class="pc-feats">
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Dedicated tenant options</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Custom authentication policies</div>
-          <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Audit logs and SIEM export hooks</div>
+          <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Audit logs</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Advanced threat signal inputs</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>Dedicated onboarding and support</div>
           <div class="pc-feat"><div class="pc-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div>SLA availability</div>
@@ -1587,19 +1587,6 @@ footer {
         <a href="tel:919-228-9050" class="pc-cta outline">Contact Sales</a>
       </div>
     </div><!-- /pricing-grid -->
-    <!-- Implementation note -->
-    <div class="impl-note reveal">
-      <h4 style="display:flex;align-items:center;gap:10px;"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Implementation Note</h4>
-      <p>
-        <strong>Bill platforms, not end users.</strong> Aggregate unique authenticated users per platform per billing cycle and submit as Stripe metered usage.
-        Platform identity should be verified via API key or OAuth client credentials.
-      </p>
-      <p>
-        Log authentication events with <code>platform_id</code> and <code>user_id_hash</code>.
-        An <strong>active user</strong> is defined as a unique end user who authenticates at least once per 30-day cycle.
-        Users who don't authenticate within a cycle incur no cost.
-      </p>
-    </div>
   </div>
 </section>
 <!-- ============================================================
@@ -1641,7 +1628,7 @@ footer {
         <div class="sec-card">
           <span class="sec-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>
           <h4>Audit &amp; Compliance</h4>
-          <p>Full audit trail with SIEM export hooks. Every authentication event is logged, queryable, and exportable.</p>
+          <p>Security events are logged with a full audit trail, and agent activity can be exported as a CSV file.</p>
         </div>
         <div class="sec-card">
           <span class="sec-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-1.6.6-3 1.7-4"/><path d="M10.7 13.7C10.3 12.8 10 11.9 10 11c0-1.1.9-2 2-2 .3 0 .7.1 1 .2"/><path d="M16 11c0 2 .4 4 1 5.5"/><path d="M17.3 9A6 6 0 0 0 6 12c0 1.8.3 3.6 1 5.2"/><path d="M12 20c.4-1.4.7-2.9.7-4.4"/></svg></span>
@@ -1674,15 +1661,11 @@ footer {
       </div>
       <div class="faq-item reveal" data-d="1">
         <div class="faq-q">What happens if the magic link expires?<div class="faq-ico">+</div></div>
-        <div class="faq-a"><div class="faq-a-inner">VeriLink returns an expiration error and your platform can prompt the user to request a fresh link. The flow is frictionless — users just re-enter their email and a new link is dispatched immediately. Expiration times are configurable per your security policy.</div></div>
-      </div>
-      <div class="faq-item reveal" data-d="2">
-        <div class="faq-q">Can I customize the magic link emails?<div class="faq-ico">+</div></div>
-        <div class="faq-a"><div class="faq-a-inner">Yes. VeriLink supports custom email templates including your brand colors, logo, and copy. Enterprise plans include dedicated email domain configuration so magic links appear from your own domain rather than VeriLink's infrastructure.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">VeriLink returns an expiration error and your platform can prompt the user to request a fresh link. The flow is frictionless — users just re-enter their email and a new link is dispatched immediately. Login links expire after 5 minutes.</div></div>
       </div>
       <div class="faq-item reveal" data-d="3">
         <div class="faq-q">How does usage based billing work?<div class="faq-ico">+</div></div>
-        <div class="faq-a"><div class="faq-a-inner">You're billed only for unique users who complete at least one authentication in a 30-day cycle. Dormant users cost nothing. Billing is processed via Stripe metered usage records. Your platform reports unique authenticated user counts — VeriLink never charges end users directly.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">You're billed only for unique users who sign in at least once in a monthly billing cycle. The first 10,000 are free, then it's $0.03 per active user. VeriLink counts active users for you and bills through Stripe, so there is nothing for you to report. VeriLink never charges end users directly.</div></div>
       </div>
       <div class="faq-item reveal" data-d="4">
         <div class="faq-q">What platforms does VeriLink integrate with?<div class="faq-ico">+</div></div>
@@ -1694,7 +1677,7 @@ footer {
       </div>
       <div class="faq-item reveal" data-d="7">
         <div class="faq-q">What exactly is an "active user"?<div class="faq-ico">+</div></div>
-        <div class="faq-a"><div class="faq-a-inner">An active user is a unique end user who completes at least one VeriLink authentication within a 30-day billing cycle. If a user doesn't log in during a cycle, they incur zero cost. We recommend logging events with <code>platform_id</code> and <code>user_id_hash</code> for accurate aggregation.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">An active user is a unique end user who completes at least one VeriLink authentication within a monthly billing cycle. Signing in more than once still counts as one. If a user doesn't log in during a cycle, they incur zero cost. VeriLink does the counting for you.</div></div>
       </div>
       <div class="faq-item reveal" data-d="8">
         <div class="faq-q">Where do my end users actually sign in?<div class="faq-ico">+</div></div>
